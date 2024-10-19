@@ -52,8 +52,6 @@ We provide support for the minimal number of fields:
 * Expiry Year
 * CVC
 
-These fields are validated using https://github.com/jessepollak/payment.
-
 ![](https://stripe.com/img/documentation/mobile/ios/stripe-ios-ui-theming.png)
 
 Add button goes at the bottom. No nav. No card diagram.
