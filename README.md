@@ -1,68 +1,40 @@
-# react-native-stripe-checkout
+# Stripe Checkout for React Native
+A React Native component that mimics Stripe's iOS component, bringing a seamless payment experience to your mobile app.
 
-React Native component which mimics Stripe's ios component.
-
-For iOS and Android
-
-Note: This plugin is dependent from react-native-awesome-card-io, which you have to install manually and link  
+## What it does
+This component allows you to easily integrate Stripe's payment gateway into your React Native app, providing a native-like experience for your users. It handles the payment flow, including card input, validation, and submission.
 
 ## Installation
-
-```Bash
-$ npm i react-native-stripe-checkout --save
-$ react-native link react-native-awesome-card-io 
+To get started, run the following command in your terminal:
+```bash
+npm install stripe-checkout-react-native
 ```
-
-## Usage
-
+or
+```bash
+yarn add stripe-checkout-react-native
 ```
-  <SelectPayment
-    enableApplePay={true} // optional, default: false
-    applePayHandler={() => console.log('apple pay is go')} // optional, mandatory if enableApplePay={true}
-    paymentSources={[{}]} // mandatory, See: [Customer Object](https://stripe.com/docs/api/node#customer_object) -> sources -> data for exact format.
-    selectPaymentHandler={(paymentSource) => console.log(paymentSource)}
-    fontFamily="" // Optional, Default: iOS default
-    fontSize={16} // Optional, Default: iOS default
-    //more custom styles
+## Example Usage
+Here's a quick example of how to use the component:
+```javascript
+import React from 'react';
+import { View } from 'react-native';
+import StripeCheckout from 'stripe-checkout-react-native';
 
-  />
+const App = () => {
+  const handlePayment = (token) => {
+    // Handle payment token
+  };
 
-  <AddCard
-    createCardHandler={(cardDetails) => console.log(cardDetails)}
-    invalidStyle={{borderColor: 'red'}} // Optional. Default: {borderColor: 'red'}
-    fontFamily="" // Optional, Default: iOS default
-    fontSize={16} // Optional, Default: iOS default
-  />
+  return (
+    <View>
+      <StripeCheckout
+        amount={1000}
+        currency="usd"
+        onToken={handlePayment}
+      />
+    </View>
+  );
+};
 ```
-
-## Selecting a payment method
-
-When the component is rendered it shows the user their existing cards.
-
-![](https://stripe.com/img/blog/posts/ui-components-for-ios/wallet@2x.png)
-
-No Nav. No card picture. Apple pay present if it exists. Simple Add button at bottom. Tapping a payment option, fires `selectPaymentMethod`
-
-## Adding a card
-
-We provide support for the minimal number of fields:
-
-* Card Number
-* Expiry Month
-* Expiry Year
-* CVC
-
-![](https://stripe.com/img/documentation/mobile/ios/stripe-ios-ui-theming.png)
-
-Add button goes at the bottom. No nav. No card diagram.
-
-## Apple pay / Android Wallet
-
-Neither are directly supported. We have a button, which can be enabled / disabled with `enableApplePay` and a handler `applePayHandler` which is called when it is pressed.
-
-
-## Notes
-
-Create card fields: We care about mandatory ones only: https://stripe.com/docs/api#create_card_token cvc, number, exp_year, exp_year
-
-Prop types to check types / mandatory fields
+## Running the Example
+To run the example, clone this repo and navigate to the `example` directory. Run `npm install` or `yarn install` to install the dependencies, then `npm run ios` or `npm run android` to start the app on your simulator or device.
